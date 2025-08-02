@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gabriel | Portfólio Impressão 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset básico */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Fonte principal */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      color: #222;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      min-height: 100vh;
+    }
+
+    /* ====== Navegação ====== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid #ddd;
+    }
+
+    nav .container {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #00b894;
+      cursor: default;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #00b894;
+      left: 0;
+      bottom: -4px;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #00b894;
+    }
+
+    /* ====== Header (Hero) ====== */
+    header {
+      height: 100vh;
+      background: linear-gradient(135deg, #00b894 0%, #0984e3 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      max-width: 700px;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      animation: fadeInDown 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    header p {
+      font-size: 1.4rem;
+      font-weight: 400;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      animation: fadeInDown 1.5s ease forwards;
+      opacity: 0;
+      animation-delay: 0.3s;
+    }
+
+    header .btn-primary {
+      padding: 1rem 3rem;
+      background-color: #fff;
+      color: #00b894;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,184,148,0.4);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      animation: fadeInDown 1.8s ease forwards;
+      opacity: 0;
+      animation-delay: 0.6s;
+    }
+
+    header .btn-primary:hover {
+      background-color: #00b894;
+      color: white;
+      box-shadow: 0 6px 30px rgba(0,184,148,0.7);
+    }
+
+    /* Efeitos fadeInDown */
+    @keyframes fadeInDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ====== Seções gerais ====== */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem 2rem;
+    }
+
+    section {
+      margin-bottom: 6rem;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0984e3;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #00b894;
+      display: inline-block;
+      padding-bottom: 6px;
+      letter-spacing: 1.3px;
+    }
+
+    section p {
+      font-size: 1.15rem;
+      color: #333;
+      max-width: 850px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* ====== Sobre ====== */
+    #sobre p {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #555;
+    }
+
+    /* ====== Serviços ====== */
+    #servicos ul {
+      list-style-type: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+    }
+
+    #servicos ul li {
+      background-color: #eaf6f6;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    #servicos ul li:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    #servicos ul li h3 {
+      font-weight: 700;
+      color: #00b894;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    #servicos ul li p {
+      font-weight: 400;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* ====== Projetos ====== */
+    #projetos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+    }
+
+    .projeto-card {
+      background-color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .projeto-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .projeto-card .projeto-info {
+      padding: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .projeto-card h3 {
+      margin-bottom: 0.75rem;
+      color: #0984e3;
+      font-weight: 700;
+    }
+
+    .projeto-card p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    /* ====== Depoimentos ====== */
+    #depoimentos {
+      background: linear-gradient(135deg, #00b894, #0984e3);
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      max-width: 900px;
+      margin: 0 auto 6rem auto;
+    }
+
+    #depoimentos h2 {
+      color: white;
+      margin-bottom: 2rem;
+    }
+
+    .depoimento-card {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      font-style: italic;
+      position: relative;
+    }
+
+    .depoimento-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .depoimento-card::before {
+      content: "“";
+      font-size: 4rem;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: serif;
+    }
+
+    .depoimento-autor {
+      margin-top: 1.5rem;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #dfe6e9;
+    }
+
+    /* ====== Contato ====== */
+    #contato form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      background-color: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    #contato label {
+      font-weight: 600;
+      color: #444;
+    }
+
+    #contato input,
+    #contato textarea {
+      padding: 0.75rem 1rem;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    #contato input:focus,
+    #contato textarea:focus {
+      border-color: #00b894;
+      outline: none;
+      box-shadow: 0 0 8px #00b894aa;
+    }
+
+    #contato button {
+      background-color: #00b894;
+      color: white;
+      border: none;
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 6px 18px rgba(0,184,148,0.5);
+    }
+
+    #contato button:hover {
+      background-color: #018a66;
+      box-shadow: 0 10px 30px rgba(0,138,102,0.6);
+    }
+
+    /* ====== Rodapé ====== */
+    footer {
+      background-color: #2d3436;
+      color: #ccc;
+      text-align: center;
+      padding: 20px 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ====== Animação suave para links ====== */
+    a {
+      color: #00b894;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #0984e3;
+      text-decoration: underline;
+    }
+
+    /* ====== Media Queries ====== */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+
+      header h1 {
+        font-size: 2.8rem;
+      }
+
+      main {
+        padding: 3rem 1rem 4rem 1rem;
+      }
+
+      section h2 {
+        font-size: 2rem;
+      }
+
+      #servicos ul {
+        grid-template-columns: 1fr;
+      }
+
+      #projetos {
+        grid-template-columns: 1fr;
+      }
+
+      #depoimentos {
+        padding: 3rem 1rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav>
+    <div class="container">
+      <div class="logo">Gabriel 3D</div>
+      <ul>
+        <li><a href="#sobre" class="active">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <h1>Transformando Ideias em Objetos Úteis com Impressão 3D</h1>
+    <p>Design personalizado, prototipagem e fabricação para você e sua empresa.</p>
+    <button class="btn-primary" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Solicitar Orçamento</button>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main>
+    <!-- Sobre -->
+    <section id="sobre" tabindex="0">
+      <h2>Sobre Mim</h2>
+      <p>Sou Gabriel, um entusiasta da tecnologia 3D com foco em criar soluções práticas e eficientes. Desde organizadores personalizados até protótipos funcionais, cada projeto é desenvolvido com atenção ao detalhe e foco em atender necessidades reais.</p>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" tabindex="0">
+      <h2>Serviços</h2>
+      <ul>
+        <li>
+          <h3>Prototipagem Funcional</h3>
+          <p>Desenvolvimento de protótipos precisos para testes e validação antes da produção final.</p>
+        </li>
+        <li>
+          <h3>Peças Personalizadas</h3>
+          <p>Criação de suportes, organizadores e acessórios sob medida para seu uso diário.</p>
+        </li>
+        <li>
+          <h3>Consultoria em Modelagem 3D</h3>
+          <p>Auxílio no design e otimização de modelos para impressão eficiente e de alta qualidade.</p>
+        </li>
+        <li>
+          <h3>Produção em Pequenas Séries</h3>
+          <p>Fabricação de lotes personalizados para uso profissional ou comercial.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projetos -->
+<section id="projetos" tabindex="0">
+  <h2>Projetos Recentes</h2>
+
+  <div class="projeto-card" tabindex="0">
+    <div class="projeto-info">
+      <h3>Suporte Ajustável para Celular</h3>
+      <p>Design compacto e funcional para fixar celulares em diferentes posições com facilidade.</p>
+      <img src="imagem/celular.png" alt="Suporte Ajustável para Celular" style="margin-top: 10px; max-width: 100%; border-radius: 8px;" />
+    </div>
+  </div>
+</section>
+      <div class="projeto-card" tabindex="0">
+        <div class="projeto-info">
+          <h3>Suporte para sabonete</h3>
+          <p>Solução personalizável para manter o seu banheiro mais agradável.</p>
+          <img src="imagem/sabonete.png" alt="Suporte para Sabonete" style="margin-top: 10px; max-width: 100%; border-radius: 8px;" />
+        </div>
+      </div>    
+      <div class="projeto-card" tabindex="0">
+        <div class="projeto-info">
+          <h3>Suporte para lápis e caneta</h3>
+          <p>Base prática para manter lápis e canetas sempre à mão e organizados.</p>
+          <img src="imagem/lapis.png" alt="Suporte para Lápis e Caneta" style="margin-top: 10px; max-width: 100%; border-radius: 8px;" />
+        </div>
+      </div>
+      <div class="projeto-card" tabindex="0">
+  <div class="projeto-info">
+    <h3>Suporte para Alexa</h3>
+    <p>Base estável e elegante para posicionar sua Alexa em qualquer ambiente, garantindo melhor alcance de áudio e organização.</p>
+    <img src="imagem/alexa.png" alt="Suporte para Alexa" style="margin-top: 10px; max-width: 100%; border-radius: 8px;" />
+  </div>
+</div>
+
+
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" tabindex="0">
+      <h2>Depoimentos</h2>
+      <article class="depoimento-card" tabindex="0">
+        <p>"O Gabriel entregou um suporte para celular incrível e resistente. O atendimento foi rápido e super profissional!"</p>
+        <p class="depoimento-autor">– Mariana S.</p>
+      </article>
+      <article class="depoimento-card" tabindex="0">
+        <p>"Estava procurando um suporte 3D para meu controle de videogame e achei o Gabriel que me ajudou muito!"</p>
+        <p class="depoimento-autor">– Lucas M.</p>
+      </article>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" tabindex="0">
+      <h2>Contato</h2>
+      <form id="whatsappForm">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" name="nome" required placeholder="Seu nome completo" />
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com" />
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Escreva sua mensagem aqui..."></textarea>
+
+        <button type="submit">Enviar via WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Gabriel 3D — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Script para destacar seção no menu
+    const sections = document.querySelectorAll('section[id]');
+    const menuLinks = document.querySelectorAll('nav ul li a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      menuLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Script para envio via WhatsApp
+    const form = document.getElementById('whatsappForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = encodeURIComponent(form.nome.value.trim());
+      const email = encodeURIComponent(form.email.value.trim());
+      const mensagem = encodeURIComponent(form.mensagem.value.trim());
+
+      if (!nome || !email || !mensagem) {
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+
+      const numeroWhats = '554796980699'; // Número no formato internacional sem "+" e sem espaços
+      const texto = `Olá, meu nome é ${nome}.\nEmail: ${email}\n Mensagem:\n${mensagem}`;
+
+      // URL do WhatsApp API com texto
+      const url = `https://wa.me/${numeroWhats}?text=${texto}`;
+
+      // Abrir WhatsApp em nova aba/janela
+      window.open(url, '_blank');
+    });
+  </script>
+
+</body>
+</html>
